@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenda Digital — Te conseguimos clientes por internet</title>
+<meta name="description" content="Anuncios en Instagram, Facebook y Google que terminan en consultas por WhatsApp. Y cada mes sabés cuánto te costó cada una.">
+<link rel="icon" href="assets/logo-zenda.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor">
+    <a href="index.html" aria-label="Zenda Digital, inicio"><img src="assets/logo-zenda-blanco.png" alt="Zenda Digital"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#resultados">Resultados</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a class="boton boton-primario" href="#contacto">Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- Inicio interactivo -->
+<section class="v2-hero oscuro" id="inicio">
+  <div class="contenedor">
+    <div>
+      <h1 class="titulo-xl">Te conseguimos clientes por internet.</h1>
+      <p class="bajada">Anuncios en Instagram, Facebook y Google que terminan en consultas por WhatsApp. Y cada mes sabés cuánto te costó cada una.</p>
+
+      <div class="selector-rubro">
+        <p id="pregunta-rubro">¿Qué vendés? Mirá cómo te llegarían las consultas.</p>
+        <div class="chips" role="group" aria-labelledby="pregunta-rubro">
+          <button class="chip" type="button" data-rubro="inmobiliarias" aria-pressed="true">Propiedades<span class="progreso"></span></button>
+          <button class="chip" type="button" data-rubro="salud" aria-pressed="false">Tratamientos<span class="progreso"></span></button>
+          <button class="chip" type="button" data-rubro="muebles" aria-pressed="false">Muebles<span class="progreso"></span></button>
+        </div>
+        <a class="caso-flotante" id="caso" href="#resultados" style="text-decoration:none">
+        <b id="caso-num">84</b>
+        <span class="txt"><small id="caso-rubro">Caso real: inmobiliaria</small><span id="caso-texto">personas le escribieron a Javier Aliaga en el primer mes</span></span>
+      </a>
+
+      </div>
+
+      <div class="acciones">
+        <a class="boton boton-primario" href="#contacto">Quiero una reunión sin cargo</a>
+        <a class="link-rubro" id="link-rubro" href="inmobiliarias.html">Ver cómo trabajamos con inmobiliarias</a>
+      </div>
+    </div>
+
+    <div class="v2-escena" id="escena">
+      <div class="anillo" aria-hidden="true"></div>
+      <div class="telefono">
+        <div class="pantalla">
+          <div class="chat-barra">
+            <span class="avatar">Z</span>
+            <div><b id="chat-nombre">Tu inmobiliaria</b><small>WhatsApp</small></div>
+            <div class="contador" aria-hidden="true">Hoy<b id="contador">0</b></div>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="resumen-chat visible">Costo promedio por consulta<b id="costo-promedio">USD 4,40</b></div>
+        </div>
+      </div>
+      <p class="nota-escena">Mensajes y costos de ejemplo</p>
+    </div>
+  </div>
+</section>
+
+<!-- Resultados -->
+<section class="seccion resultados oscuro" id="resultados">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2 class="titulo-l">Lo que consiguen nuestros clientes.</h2>
+      <p class="bajada">Números reales de sus cuentas.</p>
+    </div>
+    <!-- Para mostrar el costo por consulta, agregá dentro de cada tarjeta: <p class="costo-linea">Cada consulta le costó USD 2,80</p> -->
+    <div class="cifras">
+      <article class="cifra-caso">
+        <p class="rubro">Salud y estética</p>
+        <p class="num" data-contar="354">354</p>
+        <p>consultas por WhatsApp en 30 días</p>
+        <h3>NT Estética</h3>
+      </article>
+      <article class="cifra-caso">
+        <p class="rubro">Inmobiliaria</p>
+        <p class="num" data-contar="84">84</p>
+        <p>personas le escribieron en el primer mes</p>
+        <h3>Javier Aliaga</h3>
+      </article>
+      <article class="cifra-caso">
+        <p class="rubro">Muebles de diseño</p>
+        <p class="num" data-contar="149">149</p>
+        <p>personas interesadas por mes</p>
+        <h3>Castiza</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Cómo funciona -->
+<section class="seccion recorrido" id="como">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2 class="titulo-l">Así funciona.</h2>
+      <p class="bajada">No buscamos “me gusta”. Nuestro trabajo es que vendas más.</p>
+    </div>
+    <ol class="tres-pasos">
+      <li><span class="n">1</span><h3>Hacemos tus anuncios</h3><p>Con tus fotos y videos, y se los mostramos solo a quien puede comprarte en tu zona.</p></li>
+      <li><span class="n">2</span><h3>Te llegan consultas</h3><p>Por WhatsApp, filtradas y ordenadas, para que hables con gente interesada de verdad.</p></li>
+      <li><span class="n">3</span><h3>Ves cuánto costó cada una</h3><p>Cada mes te mostramos los números. Lo que no trae clientes, lo cambiamos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Planes -->
+<section class="seccion planes oscuro" id="planes">
+  <div class="contenedor">
+    <div class="seccion-cabeza">
+      <h2 class="titulo-l">Planes</h2>
+    </div>
+    <div class="planes-cortos">
+      <article class="plan-corto">
+        <h3>Esencial</h3>
+        <p class="precio">Desde <b>USD 250</b> /mes</p>
+        <p>Anuncios en una red, medición de consultas e informe mensual.</p>
+      </article>
+      <article class="plan-corto destacado">
+        <span class="sello" style="display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:999px;background:var(--agua);color:var(--noche);font-size:13px;font-weight:700">Recomendado</span>
+        <h3>Crecimiento</h3>
+        <p class="precio">Desde <b>USD 450</b> /mes</p>
+        <p>Instagram, Facebook y Google, ajustes cada 15 días y reunión mensual.</p>
+      </article>
+      <article class="plan-corto">
+        <h3>Hasta la venta</h3>
+        <p class="precio">Desde <b>USD 800</b> /mes</p>
+        <p>Todo lo anterior, más respuestas con inteligencia artificial y el costo de cada venta.</p>
+      </article>
+    </div>
+    <p class="letra-chica"><b>La inversión en anuncios va aparte:</b> recomendamos desde USD 400 por mes en cada red, y se la pagás directo a Instagram, Facebook o Google. <b>No producimos contenido:</b> las fotos y videos los ponés vos, y te decimos qué grabar.</p>
+  </div>
+</section>
+
+<!-- Nosotros -->
+<section class="seccion nosotros v2-nosotros" id="nosotros">
+  <div class="contenedor">
+    <div>
+      <h2 class="titulo-l">Dos socios. Sin intermediarios.</h2>
+      <ul class="razones">
+        <li>Quien te atiende es quien hace tus anuncios.</li>
+        <li>Sabés en qué se va cada peso que invertís.</li>
+        <li>Lo que no funciona, lo cambiamos o lo apagamos.</li>
+      </ul>
+    </div>
+    <div class="duo">
+      <figure><img src="assets/jeronimo.jpg" alt="Jero" width="400" height="400"><figcaption>Jero<small>Cofundador</small></figcaption></figure>
+      <figure><img src="assets/daniel.jpg" alt="Dano" width="400" height="400"><figcaption>Dano<small>Cofundador</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="seccion contacto oscuro" id="contacto">
+  <div class="contenedor">
+    <div>
+      <h2 class="titulo-l">Veamos si podemos ayudarte.</h2>
+      <p class="bajada">Una reunión de 30 minutos, sin cargo. Si encaja, te decimos cómo traerte más clientes.</p>
+      <a class="whatsapp" data-whatsapp href="#" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>
+        O escribinos directo por WhatsApp
+      </a>
+    </div>
+    <form class="formulario">
+      <label>Nombre y negocio<input name="nombre" data-etiqueta="Nombre y negocio" required autocomplete="organization"></label>
+      <label>¿Qué vendés?
+        <select name="rubro" data-etiqueta="Rubro">
+          <option>Propiedades, lotes o desarrollos</option>
+          <option>Muebles o amoblamientos</option>
+          <option>Tratamientos de salud o estética</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>¿Cuánto invertís hoy en anuncios por mes?
+        <select name="inversion" data-etiqueta="Inversión actual en anuncios">
+          <option>Todavía no invierto</option>
+          <option>Menos de USD 400</option>
+          <option>USD 400 a 1.000</option>
+          <option>Más de USD 1.000</option>
+        </select>
+      </label>
+      <button class="boton boton-primario" type="submit">Pedir reunión por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="marca"><img src="assets/logo-zenda-blanco.png" alt="Zenda Digital"><span>© 2026 Zenda Digital. Salta, Argentina.</span></div>
+    <nav aria-label="Rubros">
+      <a href="inmobiliarias.html">Inmobiliarias</a>
+      <a href="muebles.html">Muebles</a>
+      <a href="salud.html">Salud y estética</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="inicio.js"></script>
+</body>
+</html>
