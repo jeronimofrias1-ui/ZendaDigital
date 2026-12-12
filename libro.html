@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenda Digital — Te conseguimos clientes por internet</title>
+<meta name="description" content="Anuncios en Instagram, Facebook y Google que terminan en consultas por WhatsApp. Y cada mes sabés cuánto te costó cada una.">
+<link rel="icon" href="assets/logo-zenda.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="libro.css">
+</head>
+<body class="libro-body">
+<a class="saltar" href="#leyenda">Saltar al contenido</a>
+
+<header class="libro-top">
+  <a href="libro.html" aria-label="Zenda Digital, inicio"><img src="assets/logo-zenda-blanco.png" alt="Zenda Digital"></a>
+  <nav aria-label="Principal">
+    <a class="version" href="index.html">Ver versión clásica</a>
+    <a class="boton boton-primario" id="cta-wa" data-whatsapp href="#" target="_blank" rel="noopener">Hablemos</a>
+  </nav>
+</header>
+
+<section class="jsc" id="libro" tabindex="0" role="region" aria-roledescription="libro" aria-label="Zenda Digital, en 8 páginas. Usá las flechas del teclado para pasar de página.">
+  <div class="jsc-stage">
+    <div class="jsc-floor" aria-hidden="true"></div>
+    <div class="jsc-view"><div class="jsc-scene"></div></div>
+  </div>
+  <noscript><p style="padding:24px;text-align:center">Esta versión necesita JavaScript. <a href="index.html" style="color:#3FC2B4">Ver la versión clásica</a>.</p></noscript>
+</section>
+
+<div class="libro-pie">
+  <div class="leyenda" id="leyenda" aria-live="off">
+    <p class="lbl-t" id="ley-etiqueta"></p>
+    <h1 id="ley-titulo"></h1>
+    <p id="ley-texto"></p>
+    <a class="mas" id="ley-mas" href="#" hidden></a>
+    <div class="marcas" id="marcas" role="group" aria-label="Páginas"></div>
+  </div>
+  <div class="controles">
+    <button class="flecha" id="pausa" type="button" aria-label="Detener el pase automático" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+    <button class="flecha" id="anterior" type="button" aria-label="Página anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span class="contador" id="contador" aria-hidden="true">1 / 8</span>
+    <button class="flecha" id="siguiente" type="button" aria-label="Página siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <a class="boton boton-primario" data-whatsapp href="#" target="_blank" rel="noopener">Pedir reunión por WhatsApp</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="libro.js"></script>
+</body>
+</html>
