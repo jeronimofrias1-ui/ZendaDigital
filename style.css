@@ -351,7 +351,7 @@ a{color:inherit}
 /* Tres pasos */
 .tres-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .tres-pasos li{padding:34px 30px 30px;border-radius:28px;background:var(--niebla);position:relative;overflow:hidden}
-.tres-pasos .n{font:700 64px/1 var(--display);color:var(--agua);letter-spacing:-.04em;opacity:.9}
+.tres-pasos .n{font:700 64px/1 var(--display);color:var(--agua-osc);letter-spacing:-.04em;opacity:.9}
 .tres-pasos h3{font:600 21px/1.25 var(--display);color:var(--marino);margin:18px 0 10px;letter-spacing:-.01em}
 .tres-pasos p{color:var(--gris)}
 @media (max-width:860px){.tres-pasos{grid-template-columns:1fr}}
@@ -397,3 +397,14 @@ a{color:inherit}
 .motion-espera .v2-escena .telefono{opacity:0}
 .m-palabra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .m-palabra>span{display:inline-block}
+
+/* Revisión de usabilidad y accesibilidad */
+.saltar{position:absolute;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:var(--agua);color:var(--noche);font-weight:700;text-decoration:none}
+.saltar:focus{top:16px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.pie nav a,.miga a,.whatsapp{display:inline-flex;align-items:center;min-height:44px}
+.pie nav{gap:8px 22px;flex-wrap:wrap}
+.caso-flotante small{font-size:13px}
+.caso-flotante .txt span{font-size:14px}
+.formulario .aviso{min-height:1.4em;font-size:15px;color:var(--agua)}
+.formulario .requerido{color:var(--agua);font-weight:400}

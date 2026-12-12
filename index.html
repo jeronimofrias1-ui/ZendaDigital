@@ -19,6 +19,7 @@
 </script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="encabezado">
   <div class="contenedor">
@@ -32,7 +33,7 @@
   </div>
 </header>
 
-<main>
+<main id="contenido">
 
 <!-- Inicio interactivo -->
 <section class="v2-hero oscuro" id="inicio">
@@ -48,7 +49,7 @@
           <button class="chip" type="button" data-rubro="salud" aria-pressed="false">Tratamientos<span class="progreso"></span></button>
           <button class="chip" type="button" data-rubro="muebles" aria-pressed="false">Muebles<span class="progreso"></span></button>
         </div>
-        <a class="caso-flotante" id="caso" href="#resultados" style="text-decoration:none">
+        <a class="caso-flotante" id="caso" aria-live="polite" href="#resultados" style="text-decoration:none">
         <b id="caso-num">84</b>
         <span class="txt"><small id="caso-rubro">Caso real: inmobiliaria</small><span id="caso-texto">personas le escribieron a Javier Aliaga en el primer mes</span></span>
       </a>
@@ -61,20 +62,20 @@
       </div>
     </div>
 
-    <div class="v2-escena" id="escena">
+    <div class="v2-escena" id="escena" role="img" aria-label="Ejemplo: un teléfono recibe consultas por WhatsApp y muestra cuánto costó cada una">
       <div class="anillo" aria-hidden="true"></div>
-      <div class="telefono">
+      <div class="telefono" aria-hidden="true">
         <div class="pantalla">
           <div class="chat-barra">
             <span class="avatar">Z</span>
             <div><b id="chat-nombre">Tu inmobiliaria</b><small>WhatsApp</small></div>
             <div class="contador" aria-hidden="true">Hoy<b id="contador">0</b></div>
           </div>
-          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="chat" id="chat"></div>
           <div class="resumen-chat visible">Costo promedio por consulta<b id="costo-promedio">USD 4,40</b></div>
         </div>
       </div>
-      <p class="nota-escena">Mensajes y costos de ejemplo</p>
+      <p class="nota-escena" aria-hidden="true">Mensajes y costos de ejemplo</p>
     </div>
   </div>
 </section>
@@ -165,8 +166,8 @@
       </ul>
     </div>
     <div class="duo">
-      <figure><img src="assets/jeronimo.jpg" alt="Jero" width="400" height="400"><figcaption>Jero<small>Cofundador</small></figcaption></figure>
-      <figure><img src="assets/daniel.jpg" alt="Dano" width="400" height="400"><figcaption>Dano<small>Cofundador</small></figcaption></figure>
+      <figure><img src="assets/jeronimo.jpg" loading="lazy" alt="Jero" width="400" height="400"><figcaption>Jero<small>Cofundador</small></figcaption></figure>
+      <figure><img src="assets/daniel.jpg" loading="lazy" alt="Dano" width="400" height="400"><figcaption>Dano<small>Cofundador</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -183,7 +184,7 @@
       </a>
     </div>
     <form class="formulario">
-      <label>Nombre y negocio<input name="nombre" data-etiqueta="Nombre y negocio" required autocomplete="organization"></label>
+      <label>Nombre y negocio <span class="requerido">(obligatorio)</span><input name="nombre" data-etiqueta="Nombre y negocio" required autocomplete="organization"></label>
       <label>¿Qué vendés?
         <select name="rubro" data-etiqueta="Rubro">
           <option>Propiedades, lotes o desarrollos</option>
@@ -201,6 +202,7 @@
         </select>
       </label>
       <button class="boton boton-primario" type="submit">Pedir reunión por WhatsApp</button>
+      <p class="aviso" role="status"></p>
     </form>
   </div>
 </section>

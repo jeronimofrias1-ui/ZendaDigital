@@ -117,10 +117,25 @@
     });
     if (automatico) {
       luego(function () {
+        vueltas++;
+        if (vueltas >= orden.length) { automatico = false; }
         mostrar(orden[(orden.indexOf(actual) + 1) % orden.length]);
       }, DURACION);
     }
   }
+
+  /* La rotación automática se detiene si la persona apunta o enfoca los rubros,
+     cuando la pestaña queda en segundo plano y después de una vuelta completa */
+  function detener() {
+    if (!automatico) return;
+    automatico = false;
+    mostrar(actual);
+  }
+  var selector = document.querySelector(".selector-rubro");
+  selector.addEventListener("pointerenter", detener);
+  selector.addEventListener("focusin", detener);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) detener(); });
+  var vueltas = 0;
 
   chips.forEach(function (c) {
     c.addEventListener("click", function () {

@@ -116,6 +116,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="encabezado">
   <div class="contenedor">
@@ -149,7 +150,7 @@ PIE = """
 
 def pagina(clave, d):
     o = [HEAD.format(titulo=E(d["titulo_pagina"]), desc=E(d["bajada"]))]
-    o.append('<main>\n')
+    o.append('<main id="contenido">\n')
     # hero
     o.append(f'''<section class="hero-rubro oscuro">
   <div class="anillo-fondo" aria-hidden="true"></div>
@@ -235,10 +236,11 @@ def pagina(clave, d):
       </a>
     </div>
     <form class="formulario" data-saludo="Hola Zenda, vengo de la página de {E(d["titulo_pagina"].lower())}.">
-      <label>Nombre y empresa<input name="nombre" data-etiqueta="Nombre y empresa" required autocomplete="organization"></label>
+      <label>Nombre y empresa <span class="requerido">(obligatorio)</span><input name="nombre" data-etiqueta="Nombre y empresa" required autocomplete="organization"></label>
       <label>{E(d["tipo_label"])}<select name="tipo" data-etiqueta="{E(d["tipo_label"].strip("¿?"))}">{opciones}</select></label>
       <label>Contanos en una línea qué necesitás<input name="mensaje" data-etiqueta="Lo que necesito"></label>
       <button class="boton boton-primario" type="submit">Escribirles por WhatsApp</button>
+      <p class="aviso" role="status"></p>
     </form>
   </div>
 </section>

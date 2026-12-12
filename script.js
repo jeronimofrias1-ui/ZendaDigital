@@ -73,5 +73,7 @@ document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
       if (campo.value) lineas.push((campo.dataset.etiqueta || campo.name) + ": " + campo.value);
     });
     window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+    var aviso = form.querySelector(".aviso");
+    if (aviso) aviso.textContent = "Listo: se abrió WhatsApp con tu mensaje. Solo falta tocar Enviar.";
   });
 })();
