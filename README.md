@@ -9,7 +9,6 @@ Sitio estático (HTML + CSS + un poco de JavaScript). No necesita servidor ni ba
 | `index.html` | Página principal (versión 2, con inicio interactivo) |
 | `motion.js` | Animaciones con Motion (motion.dev): entrada del inicio, tarjetas en cascada, respuesta al tocar botones. Se carga desde jsDelivr; si no carga, la página se ve igual |
 | `inicio.js` | El teléfono del inicio: mensajes por rubro, caso real y números que cuentan |
-| `libro.html`, `libro.css`, `libro.js` | Versión libro: la web como un libro de 8 dobles páginas en 3D que se pasan con flechas, arrastrando o con el teclado |
 | `version-1.html` | Versión anterior de la página principal, para comparar |
 | `inmobiliarias.html`, `salud.html`, `muebles.html` | Páginas por rubro |
 | `style.css` | Todo el diseño: colores, tipografías, espacios |
