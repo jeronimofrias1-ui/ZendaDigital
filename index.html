@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  /* Oculta el inicio un instante mientras carga Motion; si no carga, se muestra igual */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("motion-espera");
+    setTimeout(function () { document.documentElement.classList.remove("motion-espera"); }, 2500);
+  }
+</script>
 </head>
 <body>
 
@@ -213,5 +220,6 @@
 
 <script src="script.js"></script>
 <script src="inicio.js"></script>
+<script type="module" src="motion.js"></script>
 </body>
 </html>
