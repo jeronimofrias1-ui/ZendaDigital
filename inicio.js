@@ -1,69 +1,99 @@
-/* Inicio interactivo: el teléfono muestra consultas según el rubro elegido.
-   Los mensajes y costos son de ejemplo. Los casos reales están en "caso". */
+/* Inicio interactivo: el teléfono muestra el recorrido de una persona según el rubro elegido.
+   1) ve un anuncio real del cliente, 2) toca el botón de WhatsApp, 3) le escribe al negocio.
+   Los anuncios son de clientes reales; los mensajes y los costos son de ejemplo. */
 (function () {
   var ESCENAS = {
     inmobiliarias: {
-      nombre: "Tu inmobiliaria",
+      anuncio: "assets/anuncios/javier-aliaga.jpg", ancho: 231, alto: 465,
+      boton: [80.6, 94.8],              /* dónde está el botón de WhatsApp en la imagen, en % */
+      negocio: "Javier Aliaga Inmobiliaria",
+      mensaje: "Hola! Vi la casa en Unquillo. ¿Sigue disponible?",
+      respuesta: "¡Hola! Sí, está disponible. ¿Querés coordinar una visita esta semana?",
+      costo: "USD 3,90",
       link: ["inmobiliarias.html", "Ver cómo trabajamos con inmobiliarias"],
-      promedio: "USD 4,40",
-      caso: ["Caso real: inmobiliaria", "84", "personas le escribieron a Javier Aliaga en el primer mes"],
-      mensajes: [
-        ["Hola! ¿El lote de 600 m² en San Lorenzo sigue disponible?", "Desde Instagram", "USD 3,90"],
-        ["¿Aceptan financiación en cuotas?", "Desde Facebook", "USD 4,20"],
-        ["Quiero coordinar una visita este sábado.", "Desde Google", "USD 5,10"]
-      ]
+      caso: ["Caso real: inmobiliaria", "84", "personas le escribieron a Javier Aliaga en el primer mes"]
     },
     salud: {
-      nombre: "Tu centro de estética",
+      anuncio: "assets/anuncios/nt.jpg", ancho: 231, alto: 462,
+      boton: [80.2, 95.6],
+      negocio: "NT Estética y Salud",
+      mensaje: "Hola! Quería información sobre la toxina botulínica.",
+      respuesta: "¡Hola! Claro. ¿Te paso los turnos disponibles de esta semana?",
+      costo: "USD 2,10",
       link: ["salud.html", "Ver cómo trabajamos con centros de salud"],
-      promedio: "USD 2,30",
-      caso: ["Caso real: centro de estética", "354", "consultas por WhatsApp recibió NT Estética en 30 días"],
-      mensajes: [
-        ["Hola! Quería un turno para limpieza facial esta semana.", "Desde Instagram", "USD 1,90"],
-        ["¿Cuánto sale el blanqueamiento?", "Desde Facebook", "USD 2,40"],
-        ["¿Trabajan con obra social?", "Desde Google", "USD 2,70"]
-      ]
+      caso: ["Caso real: centro de estética", "354", "consultas por WhatsApp recibió NT Estética en 30 días"]
     },
     muebles: {
-      nombre: "Tu mueblería",
+      anuncio: "assets/anuncios/castiza.jpg", ancho: 201, alto: 405,
+      boton: [80.6, 95.1],
+      negocio: "Castiza",
+      mensaje: "Hola! Me interesa el sillón del anuncio. ¿Qué precio tiene?",
+      respuesta: "¡Hola! Te paso precio y colores disponibles.",
+      costo: "USD 2,80",
       link: ["muebles.html", "Ver cómo trabajamos con mueblerías"],
-      promedio: "USD 3,10",
-      caso: ["Caso real: muebles de diseño", "149", "personas interesadas por mes le escriben a Castiza"],
-      mensajes: [
-        ["¿Hacen placares a medida? Necesito uno de 2,40 m.", "Desde Instagram", "USD 2,80"],
-        ["¿El sillón de 3 cuerpos viene en gris?", "Desde Facebook", "USD 3,20"],
-        ["¿Hacen envíos a Vaqueros?", "Desde Google", "USD 3,30"]
-      ]
+      caso: ["Caso real: muebles de diseño", "149", "personas interesadas por mes le escriben a Castiza"]
     }
   };
 
   var orden = ["inmobiliarias", "salud", "muebles"];
   var chips = document.querySelectorAll(".chip");
-  var chat = document.getElementById("chat");
   var escena = document.getElementById("escena");
-  var contador = document.getElementById("contador");
+  var pantalla = escena.querySelector(".pantalla");
+  var chat = document.getElementById("chat");
+  var img = document.getElementById("anuncio-img");
+  var marco = document.getElementById("anuncio-marco");
+  var toque = document.getElementById("toque");
+  var pasos = document.querySelectorAll("#recorrido li");
+  var desc = document.getElementById("escena-desc");
   var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timers = [];
   var automatico = !reducir;
   var actual = "inmobiliarias";
-  var DURACION = 9000;
+  var DURACION = 10500;
+
+  /* Precargar los anuncios para que el cambio sea instantáneo */
+  orden.forEach(function (k) { var i = new Image(); i.src = ESCENAS[k].anuncio; });
 
   function limpiar() { timers.forEach(clearTimeout); timers = []; }
   function luego(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
-  function burbuja(m) {
-    var d = document.createElement("div");
-    d.className = "mensaje";
-    d.textContent = m[0];
-    var o = document.createElement("div");
-    o.className = "origen";
-    o.innerHTML = "<span></span><span class='costo'></span>";
-    o.children[0].textContent = m[1];
-    o.children[1].textContent = m[2];
-    d.appendChild(o);
-    return d;
+  function paso(n) {
+    pasos.forEach(function (li) {
+      var p = +li.dataset.paso;
+      li.classList.toggle("activo", p === n);
+      li.classList.toggle("hecho", p < n);
+    });
   }
 
+  function burbuja(texto, saliente) {
+    var d = document.createElement("div");
+    d.className = "mensaje" + (saliente ? " saliente" : "");
+    d.textContent = texto;
+    var h = document.createElement("span");
+    h.className = "hora";
+    h.textContent = "ahora";
+    d.appendChild(h);
+    return d;
+  }
+  function nota(texto, cls) {
+    var d = document.createElement("div");
+    d.className = cls || "chat-nota";
+    d.textContent = texto;
+    return d;
+  }
+  function escribiendo() {
+    var e = document.createElement("div");
+    e.className = "escribiendo";
+    e.innerHTML = "<i></i><i></i><i></i>";
+    return e;
+  }
+  function costo(e) {
+    var c = nota("Esta consulta te costó", "costo-etiqueta");
+    var b = document.createElement("b");
+    b.textContent = e.costo;
+    c.appendChild(b);
+    return c;
+  }
   function pulso() {
     escena.classList.add("pulso");
     setTimeout(function () { escena.classList.remove("pulso"); }, 350);
@@ -81,40 +111,48 @@
       void bar.offsetWidth;
       if (on && automatico) { bar.style.setProperty("--dur", DURACION + "ms"); bar.classList.add("corriendo"); }
     });
-    document.getElementById("chat-nombre").textContent = e.nombre;
-    document.getElementById("costo-promedio").textContent = e.promedio;
     var link = document.getElementById("link-rubro");
     link.href = e.link[0]; link.textContent = e.link[1];
     document.getElementById("caso-rubro").textContent = e.caso[0];
     document.getElementById("caso-num").textContent = e.caso[1];
     document.getElementById("caso-texto").textContent = e.caso[2];
+    desc.textContent = "Ejemplo con un anuncio real de " + e.negocio + ": la persona ve el anuncio, toca el botón de WhatsApp y escribe: “" + e.mensaje + "”";
 
+    /* Pantalla 1: el anuncio */
+    img.src = e.anuncio;
+    marco.style.aspectRatio = e.ancho + " / " + e.alto;
+    toque.style.left = e.boton[0] + "%";
+    toque.style.top = e.boton[1] + "%";
+    toque.classList.remove("activo");
+    document.getElementById("chat-nombre").textContent = e.negocio;
+    document.getElementById("chat-inicial").textContent = e.negocio.charAt(0);
     chat.innerHTML = "";
-    contador.textContent = "0";
 
     if (reducir) {
-      e.mensajes.forEach(function (m) { chat.appendChild(burbuja(m)); });
-      contador.textContent = e.mensajes.length;
+      pantalla.dataset.vista = "chat";
+      chat.appendChild(nota("Llegó desde el anuncio"));
+      chat.appendChild(burbuja(e.mensaje, true));
+      chat.appendChild(burbuja(e.respuesta, false));
+      chat.appendChild(costo(e));
+      paso(4);
       return;
     }
-    var t = 250;
-    e.mensajes.forEach(function (m, i) {
-      luego(function () {
-        var esc = document.createElement("div");
-        esc.className = "escribiendo";
-        esc.innerHTML = "<i></i><i></i><i></i>";
-        chat.appendChild(esc);
-      }, t);
-      t += 900;
-      luego(function () {
-        var esc = chat.querySelector(".escribiendo");
-        if (esc) esc.remove();
-        chat.appendChild(burbuja(m));
-        contador.textContent = i + 1;
-        pulso();
-      }, t);
-      t += 1100;
-    });
+
+    pantalla.dataset.vista = "anuncio";
+    paso(1);
+    /* 2: toca WhatsApp */
+    luego(function () { paso(2); void toque.offsetWidth; toque.classList.add("activo"); }, 2200);
+    /* 3: se abre WhatsApp y escribe */
+    luego(function () { pantalla.dataset.vista = "chat"; paso(3); chat.appendChild(nota("Llegó desde el anuncio")); }, 3200);
+    luego(function () { chat.appendChild(burbuja(e.mensaje, true)); pulso(); }, 4100);
+    luego(function () { chat.appendChild(escribiendo()); }, 5000);
+    luego(function () {
+      var esc = chat.querySelector(".escribiendo");
+      if (esc) esc.remove();
+      chat.appendChild(burbuja(e.respuesta, false));
+    }, 6200);
+    luego(function () { chat.appendChild(costo(e)); paso(4); pulso(); }, 7000);
+
     if (automatico) {
       luego(function () {
         vueltas++;
@@ -139,7 +177,7 @@
 
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
-      automatico = false;          // si la persona elige, dejamos de rotar
+      automatico = false;
       mostrar(c.dataset.rubro);
     });
   });
@@ -163,10 +201,10 @@
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
         var fin = +en.target.dataset.contar, t0 = performance.now(), dur = 1400;
-        (function paso(ahora) {
+        (function avanzar(ahora) {
           var p = Math.min(1, (ahora - t0) / dur);
           en.target.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(paso);
+          if (p < 1) requestAnimationFrame(avanzar);
         })(t0);
       });
     }, { threshold: 0.4 });

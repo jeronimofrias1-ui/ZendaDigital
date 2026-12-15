@@ -62,20 +62,32 @@
       </div>
     </div>
 
-    <div class="v2-escena" id="escena" role="img" aria-label="Ejemplo: un teléfono recibe consultas por WhatsApp y muestra cuánto costó cada una">
+    <div class="v2-escena" id="escena">
       <div class="anillo" aria-hidden="true"></div>
       <div class="telefono" aria-hidden="true">
         <div class="pantalla">
-          <div class="chat-barra">
-            <span class="avatar">Z</span>
-            <div><b id="chat-nombre">Tu inmobiliaria</b><small>WhatsApp</small></div>
-            <div class="contador" aria-hidden="true">Hoy<b id="contador">0</b></div>
+          <div class="capa capa-anuncio">
+            <div class="anuncio-marco" id="anuncio-marco">
+              <img id="anuncio-img" src="assets/anuncios/javier-aliaga.jpg" alt="" width="231" height="465">
+              <span class="toque" id="toque"></span>
+            </div>
           </div>
-          <div class="chat" id="chat"></div>
-          <div class="resumen-chat visible">Costo promedio por consulta<b id="costo-promedio">USD 4,40</b></div>
+          <div class="capa capa-chat">
+            <div class="chat-barra">
+              <span class="avatar" id="chat-inicial">J</span>
+              <div><b id="chat-nombre">Javier Aliaga Inmobiliaria</b><small>WhatsApp</small></div>
+            </div>
+            <div class="chat" id="chat"></div>
+          </div>
         </div>
       </div>
-      <p class="nota-escena" aria-hidden="true">Mensajes y costos de ejemplo</p>
+      <ol class="recorrido-pasos" id="recorrido" aria-label="Recorrido de una persona">
+        <li data-paso="1"><span>1</span>Ve el anuncio</li>
+        <li data-paso="2"><span>2</span>Toca WhatsApp</li>
+        <li data-paso="3"><span>3</span>Te escribe</li>
+      </ol>
+      <p class="sr-solo" id="escena-desc"></p>
+      <p class="nota-escena" aria-hidden="true">Anuncios reales de clientes. Mensajes y costos de ejemplo.</p>
     </div>
   </div>
 </section>
