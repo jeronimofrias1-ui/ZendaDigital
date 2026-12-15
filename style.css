@@ -441,3 +441,5 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.capa{transition:none}}
 @media (max-width:380px){.recorrido-pasos{flex-wrap:wrap}}
 @media (max-width:380px){.titulo-l{font-size:24px}.titulo-xl{font-size:30px}}
+@media (max-width:860px){.contacto .contenedor{grid-template-columns:minmax(0,1fr)}}
+.formulario input,.formulario select{width:100%;min-width:0;box-sizing:border-box}
